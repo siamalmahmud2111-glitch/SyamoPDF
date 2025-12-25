@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional PDF Tools</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#1e40af',
+                        accent: '#10b981'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .tool-modal {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .tool-modal.hidden {
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+        .file-upload-area {
+            border: 2px dashed #d1d5db;
+            transition: all 0.3s ease;
+        }
+        .file-upload-area.drag-over {
+            border-color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .infinite-scroll-loader {
+            display: none;
+        }
+        .infinite-scroll-loader.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" id="logo" class="flex items-center">
+                        <img src="https://i.supaimg.com/297f2c25-5c35-45df-8f3d-7e429de6a8c3.png" alt="PDF Tools Logo" class="h-10 w-auto">
+                    </a>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-xl mx-4 md:mx-8">
+                    <div class="relative">
+                        <input type="text" 
+                               placeholder="Search PDF tools…" 
+                               class="w-full px-4 py-2 pl-10 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <!-- Three-dot Menu -->
+                <div class="relative">
+                    <button id="menu-toggle" class="p-2 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-primary">
+                        <i class="fas fa-ellipsis-v text-2xl text-gray-700"></i>
+                    </button>
+                    
+                    <!-- Tools Menu Modal -->
+                    <div id="tools-menu" class="tool-modal absolute right-0 mt-2 w-80 md:w-96 bg-white rounded-lg shadow-xl border border-gray-200 hidden z-50 max-h-96 overflow-y-auto">
+                        <div class="p-4">
+                            <div class="mb-4">
+                                <h3 class="font-semibold text-lg text-gray-800 mb-2">PDF Tools</h3>
+                                <div class="grid grid-cols-1 gap-1">
+                                    <!-- Tools will be dynamically inserted here -->
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h3 class="font-semibold text-lg text-gray-800 mb-2">Convert FROM PDF</h3>
+                                <div class="grid grid-cols-1 gap-1">
+                                    <!-- Tools will be dynamically inserted here -->
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <h3 class="font-semibold text-lg text-gray-800 mb-2">Convert TO PDF</h3>
+                                <div class="grid grid-cols-1 gap-1">
+                                    <!-- Tools will be dynamically inserted here -->
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="font-semibold text-lg text-gray-800 mb-2">Advanced Tools</h3>
+                                <div class="grid grid-cols-1 gap-1">
+                                    <!-- Tools will be dynamically inserted here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8" id="main-content">
+        <!-- Home Page -->
+        <div id="home-page">
+            <!-- Hero Section -->
+            <section class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Professional PDF Tools</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Edit, convert, compress, and manage PDF files with our comprehensive suite of 50+ tools. Fast, secure, and easy to use.</p>
+            </section>
+            
+            <!-- Information Section -->
+            <section class="bg-gray-50 rounded-xl p-6 mb-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-2xl text-primary"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Secure & Private</h3>
+                        <p class="text-gray-600">All files are processed securely and automatically deleted after 2 hours. No one has access to your documents.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-bolt text-2xl text-accent"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Fast Processing</h3>
+                        <p class="text-gray-600">Optimized servers ensure your PDF tasks complete quickly, no matter the file size or complexity.</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-laptop text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="font-bold text-xl mb-2">Works Everywhere</h3>
+                        <p class="text-gray-600">Access all tools from any device with a modern browser. No installation required.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Tools Grid -->
+            <section>
+                <h2 class="text-3xl font-bold mb-8 text-center text-gray-900">All PDF Tools</h2>
+                <div id="tools-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                    <!-- Tools will be dynamically inserted here -->
+                </div>
+                
+                <!-- Infinite Scroll Loader -->
+                <div id="infinite-scroll-loader" class="infinite-scroll-loader text-center py-8">
+                    <div class="inline-block animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-primary"></div>
+                    <p class="mt-2 text-gray-600">Loading more tools...</p>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Tool Page (hidden by default) -->
+        <div id="tool-page" class="hidden">
+            <!-- Tool content will be dynamically inserted here -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 border-t border-gray-200 mt-12">
+        <div class="container mx-auto px-4 py-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <!-- Social Media -->
+                <div class="flex space-x-4 mb-4 md:mb-0">
+                    <a href="#" class="text-gray-600 hover:text-red-600 transition-colors">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-600 hover:text-black transition-colors">
+                        <i class="fab fa-tiktok text-2xl"></i>
+                    </a>
+                </div>
+                
+                <!-- Links -->
+                <div class="flex space-x-6 mb-4 md:mb-0">
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-600 hover:text-primary transition-colors">Terms & Conditions</a>
+                </div>
+                
+                <!-- Support Email -->
+                <div class="mb-4 md:mb-0">
+                    <a href="mailto:syamopdf@gmail.com" class="text-gray-600 hover:text-primary transition-colors">syamopdf@gmail.com</a>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="text-center mt-6 pt-6 border-t border-gray-300">
+                <p class="text-gray-500">© 2025 — All Rights Reserved</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tool Data
+        const allTools = [
+            // PDF Tools (1-11)
+            { id: 1, name: "Merge PDF", desc: "Merge multiple PDFs into one", category: "PDF Tools", icon: "file-pdf", action: "Merge" },
+            { id: 2, name: "Split PDF", desc: "Split PDF pages into separate files", category: "PDF Tools", icon: "cut", action: "Split" },
+            { id: 3, name: "Compress PDF", desc: "Compress PDF, select quality", category: "PDF Tools", icon: "compress", action: "Compress" },
+            { id: 4, name: "Repair PDF", desc: "Fix corrupt PDF files", category: "PDF Tools", icon: "tools", action: "Repair" },
+            { id: 5, name: "Organize PDF", desc: "Reorder/delete/add pages", category: "PDF Tools", icon: "layer-group", action: "Organize" },
+            { id: 6, name: "Rotate PDF", desc: "Rotate PDF pages", category: "PDF Tools", icon: "redo", action: "Rotate" },
+            { id: 7, name: "Add Page Numbers", desc: "Customize position/format", category: "PDF Tools", icon: "hashtag", action: "Add Numbers" },
+            { id: 8, name: "Watermark PDF", desc: "Add text/image watermark", category: "PDF Tools", icon: "tint", action: "Add Watermark" },
+            { id: 9, name: "Protect PDF", desc: "Set password protection", category: "PDF Tools", icon: "lock", action: "Protect" },
+            { id: 10, name: "Unlock PDF", desc: "Remove password protection", category: "PDF Tools", icon: "unlock", action: "Unlock" },
+            { id: 11, name: "PDF to PDF/A", desc: "Convert to PDF/A format", category: "PDF Tools", icon: "exchange-alt", action: "Convert" },
+            
+            // Convert FROM PDF (12-19)
+            { id: 12, name: "PDF to Word", desc: "Convert to DOC/DOCX", category: "Convert FROM PDF", icon: "file-word", action: "Convert to Word" },
+            { id: 13, name: "PDF to PowerPoint", desc: "Convert to PPT/PPTX", category: "Convert FROM PDF", icon: "file-powerpoint", action: "Convert to PPT" },
+            { id: 14, name: "PDF to Excel", desc: "Convert to XLS/XLSX", category: "Convert FROM PDF", icon: "file-excel", action: "Convert to Excel" },
+            { id: 15, name: "PDF to JPG", desc: "Convert PDF pages to JPG", category: "Convert FROM PDF", icon: "file-image", action: "Convert to JPG" },
+            { id: 16, name: "PDF to PNG", desc: "Convert PDF pages to PNG", category: "Convert FROM PDF", icon: "image", action: "Convert to PNG" },
+            { id: 17, name: "PDF to HTML", desc: "Convert PDF to HTML", category: "Convert FROM PDF", icon: "code", action: "Convert to HTML" },
+            { id: 18, name: "PDF to Text", desc: "Extract text from PDF", category: "Convert FROM PDF", icon: "file-alt", action: "Extract Text" },
+            { id: 19, name: "PDF to CSV", desc: "Extract table data to CSV", category: "Convert FROM PDF", icon: "table", action: "Convert to CSV" },
+            
+            // Convert TO PDF (20-27)
+            { id: 20, name: "Word to PDF", desc: "DOC/DOCX to PDF", category: "Convert TO PDF", icon: "file-word", action: "Convert to PDF" },
+            { id: 21, name: "PowerPoint to PDF", desc: "PPT/PPTX to PDF", category: "Convert TO PDF", icon: "file-powerpoint", action: "Convert to PDF" },
+            { id: 22, name: "Excel to PDF", desc: "XLS/XLSX to PDF", category: "Convert TO PDF", icon: "file-excel", action: "Convert to PDF" },
+            { id: 23, name: "JPG to PDF", desc: "Multiple images to PDF", category: "Convert TO PDF", icon: "file-image", action: "Convert to PDF" },
+            { id: 24, name: "PNG to PDF", desc: "Multiple images to PDF", category: "Convert TO PDF", icon: "image", action: "Convert to PDF" },
+            { id: 25, name: "HTML to PDF", desc: "Convert webpage HTML to PDF", category: "Convert TO PDF", icon: "code", action: "Convert to PDF" },
+            { id: 26, name: "Text to PDF", desc: "TXT to PDF", category: "Convert TO PDF", icon: "file-alt", action: "Convert to PDF" },
+            { id: 27, name: "CSV to PDF", desc: "Convert CSV to PDF", category: "Convert TO PDF", icon: "table", action: "Convert to PDF" },
+            
+            // Advanced Tools (28-50)
+            { id: 28, name: "Edit PDF", desc: "Add text, images, shapes, annotations", category: "Advanced Tools", icon: "edit", action: "Edit" },
+            { id: 29, name: "OCR PDF", desc: "Scanned PDFs to searchable text", category: "Advanced Tools", icon: "search", action: "OCR Process" },
+            { id: 30, name: "Sign PDF", desc: "Add digital signature", category: "Advanced Tools", icon: "pen-fancy", action: "Sign" },
+            { id: 31, name: "Scan to PDF", desc: "Scan & upload images, process PDF", category: "Advanced Tools", icon: "scanner", action: "Process" },
+            { id: 32, name: "Compare PDF", desc: "Side-by-side PDF comparison", category: "Advanced Tools", icon: "columns", action: "Compare" },
+            { id: 33, name: "Redact PDF", desc: "Remove sensitive text/graphics", category: "Advanced Tools", icon: "eye-slash", action: "Redact" },
+            { id: 34, name: "Crop PDF", desc: "Crop page margins or selected areas", category: "Advanced Tools", icon: "crop", action: "Crop" },
+            { id: 35, name: "Split by Size", desc: "Split PDF into chunks of chosen size", category: "Advanced Tools", icon: "weight", action: "Split" },
+            { id: 36, name: "Extract Images", desc: "Extract all images from PDF", category: "Advanced Tools", icon: "images", action: "Extract" },
+            { id: 37, name: "Merge Images", desc: "Merge images into PDF", category: "Advanced Tools", icon: "object-group", action: "Merge" },
+            { id: 38, name: "Extract Pages", desc: "Extract selected pages from PDF", category: "Advanced Tools", icon: "copy", action: "Extract" },
+            { id: 39, name: "Rotate Pages", desc: "Rotate selected pages", category: "Advanced Tools", icon: "sync", action: "Rotate" },
+            { id: 40, name: "Add Background", desc: "Add background color/image to PDF pages", category: "Advanced Tools", icon: "palette", action: "Add Background" },
+            { id: 41, name: "Remove Background", desc: "Remove background from PDF pages", category: "Advanced Tools", icon: "eraser", action: "Remove Background" },
+            { id: 42, name: "Encrypt PDF", desc: "Strong encryption for PDF", category: "Advanced Tools", icon: "key", action: "Encrypt" },
+            { id: 43, name: "Decrypt PDF", desc: "Remove encryption from PDF", category: "Advanced Tools", icon: "key", action: "Decrypt" },
+            { id: 44, name: "Convert PDF to Image", desc: "PDF pages to any image format", category: "Advanced Tools", icon: "exchange-alt", action: "Convert" },
+            { id: 45, name: "Convert Image to PDF", desc: "Multiple images to PDF", category: "Advanced Tools", icon: "file-pdf", action: "Convert to PDF" },
+            { id: 46, name: "Word to Excel", desc: "Convert DOC/DOCX to XLS/XLSX", category: "Advanced Tools", icon: "file-excel", action: "Convert" },
+            { id: 47, name: "Excel to Word", desc: "Convert XLS/XLSX to DOC/DOCX", category: "Advanced Tools", icon: "file-word", action: "Convert" },
+            { id: 48, name: "File Resize", desc: "Resize any file small→large or large→small", category: "Advanced Tools", icon: "expand-arrows-alt", action: "Resize" },
+            { id: 49, name: "PDF Metadata", desc: "View/edit PDF metadata", category: "Advanced Tools", icon: "info-circle", action: "Edit Metadata" },
+            { id: 50, name: "PDF Watermark Batch", desc: "Apply watermark to multiple PDFs at once", category: "Advanced Tools", icon: "tint", action: "Apply Watermark" }
+        ];
+
+        // DOM Elements
+        const toolsMenu = document.getElementById('tools-menu');
+        const menuToggle = document.getElementById('menu-toggle');
+        const homePage = document.getElementById('home-page');
+        const toolPage = document.getElementById('tool-page');
+        const logo = document.getElementById('logo');
+        const toolsContainer = document.getElementById('tools-container');
+        const mainContent = document.getElementById('main-content');
+        
+        // Current state
+        let currentTool = null;
+        let displayedTools = 15; // Initial number of tools to display
+        let isLoading = false;
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate tools grid
+            populateToolsGrid();
+            
+            // Populate tools menu
+            populateToolsMenu();
+            
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Set up infinite scroll
+            setupInfiniteScroll();
+        });
+
+        // Populate tools grid
+        function populateToolsGrid() {
+            toolsContainer.innerHTML = '';
+            
+            // Display initial set of tools
+            for (let i = 0; i < Math.min(displayedTools, allTools.length); i++) {
+                const tool = allTools[i];
+                const toolCard = createToolCard(tool);
+                toolsContainer.appendChild(toolCard);
+            }
+        }
+
+        // Create tool card element
+        function createToolCard(tool) {
+            const card = document.createElement('div');
+            card.className = 'card-hover bg-white rounded-xl border border-gray-200 p-5 cursor-pointer transition-all duration-300 hover:shadow-lg';
+            card.dataset.toolId = tool.id;
+            
+            card.innerHTML = `
+                <div class="flex items-start">
+                    <div class="bg-blue-50 p-3 rounded-lg mr-4">
+                        <i class="fas fa-${tool.icon} text-primary text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-gray-900 mb-1">${tool.name}</h3>
+                        <p class="text-gray-600">${tool.desc}</p>
+                    </div>
+                </div>
+            `;
+            
+            card.addEventListener('click', () => openToolPage(tool));
+            
+            return card;
+        }
+
+        // Populate tools menu
+        function populateToolsMenu() {
+            // Get category containers
+            const pdfToolsContainer = toolsMenu.querySelector('div:nth-child(1) > div');
+            const fromPdfContainer = toolsMenu.querySelector('div:nth-child(2) > div');
+            const toPdfContainer = toolsMenu.querySelector('div:nth-child(3) > div');
+            const advancedToolsContainer = toolsMenu.querySelector('div:nth-child(4) > div');
+            
+            // Clear containers
+            pdfToolsContainer.innerHTML = '';
+            fromPdfContainer.innerHTML = '';
+            toPdfContainer.innerHTML = '';
+            advancedToolsContainer.innerHTML = '';
+            
+            // Populate each category
+            allTools.forEach(tool => {
+                const toolElement = createToolMenuItem(tool);
+                
+                if (tool.category === "PDF Tools") {
+                    pdfToolsContainer.appendChild(toolElement);
+                } else if (tool.category === "Convert FROM PDF") {
+                    fromPdfContainer.appendChild(toolElement);
+                } else if (tool.category === "Convert TO PDF") {
+                    toPdfContainer.appendChild(toolElement);
+                } else if (tool.category === "Advanced Tools") {
+                    advancedToolsContainer.appendChild(toolElement);
+                }
+            });
+        }
+
+        // Create tool menu item
+        function createToolMenuItem(tool) {
+            const item = document.createElement('div');
+            item.className = 'flex items-center p-2 rounded hover:bg-gray-100 cursor-pointer';
+            item.dataset.toolId = tool.id;
+            
+            item.innerHTML = `
+                <div class="bg-blue-50 p-2 rounded mr-3">
+                    <i class="fas fa-${tool.icon} text-primary text-sm"></i>
+                </div>
+                <span class="text-gray-800">${tool.name}</span>
+            `;
+            
+            item.addEventListener('click', () => {
+                openToolPage(tool);
+                toolsMenu.classList.add('hidden');
+            });
+            
+            return item;
+        }
+
+        // Open tool page
+        function openToolPage(tool) {
+            currentTool = tool;
+            homePage.classList.add('hidden');
+            toolPage.classList.remove('hidden');
+            
+            // Generate tool page content
+            toolPage.innerHTML = generateToolPageContent(tool);
+            
+            // Set up file upload
+            setupFileUpload();
+            
+            // Set up process button
+            const processBtn = document.getElementById('process-btn');
+            if (processBtn) {
+                processBtn.addEventListener('click', processFile);
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Generate tool page content
+        function generateToolPageContent(tool) {
+            let optionsHtml = '';
+            
+            // Tool-specific options based on tool ID
+            if (tool.id === 3) {
+                // Compress PDF options
+                optionsHtml = `
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Compression Quality</label>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="quality" value="low" class="mr-2" checked>
+                                <span>Low (Smallest file size)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="quality" value="medium" class="mr-2">
+                                <span>Medium (Recommended)</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="quality" value="high" class="mr-2">
+                                <span>High (Best quality)</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            } else if (tool.id === 7) {
+                // Add Page Numbers options
+                optionsHtml = `
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Page Number Position</label>
+                        <select class="w-full md:w-1/2 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
+                            <option>Bottom Center</option>
+                            <option>Bottom Right</option>
+                            <option>Top Center</option>
+                            <option>Top Right</option>
+                            <option>Bottom Left</option>
+                            <option>Top Left</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Number Format</label>
+                        <div class="flex space-x-4">
+                            <label class="flex items-center">
+                                <input type="radio" name="format" value="1,2,3" class="mr-2" checked>
+                                <span>1, 2, 3</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="format" value="i,ii,iii" class="mr-2">
+                                <span>i, ii, iii</span>
+                            </label>
+                            <label class="flex items-center">
+                                <input type="radio" name="format" value="a,b,c" class="mr-2">
+                                <span>a, b, c</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            } else if (tool.id === 9 || tool.id === 10 || tool.id === 42 || tool.id === 43) {
+                // Password protection/encryption tools
+                optionsHtml = `
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">${tool.id === 9 || tool.id === 42 ? 'Set Password' : 'Enter Password'}</label>
+                        <input type="password" class="w-full md:w-1/2 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter password">
+                    </div>
+                `;
+            } else if ([2, 5, 6, 38, 39].includes(tool.id)) {
+                // Tools that work with specific pages
+                optionsHtml = `
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Pages to ${tool.action}</label>
+                        <input type="text" class="w-full md:w-1/2 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="e.g., 1, 3-5, 8">
+                        <p class="text-gray-500 text-sm mt-1">Specify page numbers or ranges (e.g., 1, 3-5, 8)</p>
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="max-w-4xl mx-auto">
+                    <!-- Back button -->
+                    <button id="back-to-home" class="flex items-center text-primary mb-6 hover:text-secondary">
+                        <i class="fas fa-arrow-left mr-2"></i>
+                        <span>Back to all tools</span>
+                    </button>
+                    
+                    <!-- Tool header -->
+                    <div class="mb-8">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-blue-50 p-4 rounded-xl mr-4">
+                                <i class="fas fa-${tool.icon} text-primary text-3xl"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-3xl md:text-4xl font-bold text-gray-900">${tool.name}</h1>
+                                <p class="text-gray-600 mt-2">${getToolDescription(tool)}</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- File upload area -->
+                    <div class="bg-gray-50 rounded-xl p-6 mb-8">
+                        <div id="file-upload-area" class="file-upload-area rounded-xl p-8 text-center">
+                            <div class="mb-4">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-gray-800 mb-2">Drop your file here</h3>
+                            <p class="text-gray-600 mb-4">or click to browse. Maximum file size: 2GB</p>
+                            <input type="file" id="file-input" class="hidden" accept="${getFileAcceptType(tool)}">
+                            <button id="browse-btn" class="bg-primary text-white font-medium py-3 px-6 rounded-lg hover:bg-secondary transition-colors">
+                                Browse Files
+                            </button>
+                            <p class="text-gray-500 text-sm mt-4">Supported formats: ${getSupportedFormats(tool)}</p>
+                        </div>
+                        
+                        <div id="file-info" class="hidden mt-6 p-4 bg-white rounded-lg border border-gray-200">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <i class="fas fa-file text-xl text-primary mr-3"></i>
+                                    <div>
+                                        <h4 class="font-medium" id="file-name">File name</h4>
+                                        <p class="text-gray-500 text-sm" id="file-size">File size</p>
+                                    </div>
+                                </div>
+                                <button id="remove-file" class="text-red-500 hover:text-red-700">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool options -->
+                    ${optionsHtml ? `<div class="bg-white border border-gray-200 rounded-xl p-6 mb-8">${optionsHtml}</div>` : ''}
+                    
+                    <!-- Process button -->
+                    <div class="text-center mb-12">
+                        <button id="process-btn" class="bg-primary text-white font-bold py-4 px-10 rounded-xl hover:bg-secondary transition-colors text-lg disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                            ${tool.action} PDF
+                        </button>
+                    </div>
+                    
+                    <!-- Result section (hidden by default) -->
+                    <div id="result-section" class="hidden bg-green-50 border border-green-200 rounded-xl p-6 mb-8">
+                        <div class="flex items-center mb-4">
+                            <div class="bg-green-100 p-3 rounded-full mr-4">
+                                <i class="fas fa-check text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900">Success!</h3>
+                                <p class="text-gray-600">Your file has been processed successfully.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6">
+                            <a id="download-btn" href="#" class="inline-flex items-center bg-green-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-download mr-2"></i>
+                                Download ${tool.name.includes(' to ') ? 'Converted' : 'Processed'} File
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Tool info -->
+                    <div class="bg-blue-50 rounded-xl p-6">
+                        <h3 class="font-bold text-xl mb-4 text-gray-900">About this tool</h3>
+                        <p class="text-gray-700 mb-3">${getDetailedDescription(tool)}</p>
+                        <p class="text-gray-700">All processing happens securely in the cloud. Your files are automatically deleted from our servers after 2 hours.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Get detailed tool description
+        function getToolDescription(tool) {
+            const descriptions = {
+                1: "Combine multiple PDF documents into a single file in seconds.",
+                3: "Reduce PDF file size while maintaining acceptable quality.",
+                12: "Convert PDF files to editable Word documents with high accuracy.",
+                20: "Convert Word documents to PDF format preserving layout and formatting.",
+                28: "Edit your PDF by adding text, images, shapes and annotations.",
+                29: "Convert scanned PDFs into searchable and selectable text documents.",
+                30: "Add digital signatures to your PDF documents securely."
+            };
+            
+            return descriptions[tool.id] || `Process your PDF files with our ${tool.name} tool. Fast, secure, and easy to use.`;
+        }
+
+        // Get detailed description for tool info section
+        function getDetailedDescription(tool) {
+            const descriptions = {
+                1: "Merge multiple PDF files into a single document. You can rearrange the order of pages before merging. The resulting PDF will contain all pages from the uploaded files in the order you specify.",
+                3: "Compress PDF files to reduce their size for easier sharing and storage. Choose between different compression levels to balance file size and quality.",
+                12: "Convert PDF files to Microsoft Word format while preserving formatting, images, and layout. The resulting DOCX file will be fully editable in Word.",
+                20: "Convert Microsoft Word documents to PDF format while maintaining fonts, formatting, and layout. Perfect for sharing documents that shouldn't be edited.",
+                28: "Edit your PDF files directly in your browser. Add text, images, shapes, and annotations. Change font size, color, and position of elements.",
+                29: "Use Optical Character Recognition (OCR) technology to convert scanned PDFs into searchable and editable text. Extract text from image-based PDFs.",
+                30: "Add digital signatures to your PDF documents. Draw your signature, type it, or upload an image of your signature."
+            };
+            
+            return descriptions[tool.id] || `Our ${tool.name} tool allows you to process PDF files quickly and securely. Upload your file, configure the settings, and download the result. All processing happens in the cloud, and files are automatically deleted after 2 hours.`;
+        }
+
+        // Get accepted file types for the tool
+        function getFileAcceptType(tool) {
+            if (tool.category === "Convert TO PDF") {
+                if (tool.name.includes("Word")) return ".doc,.docx";
+                if (tool.name.includes("PowerPoint")) return ".ppt,.pptx";
+                if (tool.name.includes("Excel")) return ".xls,.xlsx";
+                if (tool.name.includes("JPG")) return ".jpg,.jpeg";
+                if (tool.name.includes("PNG")) return ".png";
+                if (tool.name.includes("HTML")) return ".html,.htm";
+                if (tool.name.includes("Text")) return ".txt";
+                if (tool.name.includes("CSV")) return ".csv";
+            } else if (tool.category === "Advanced Tools") {
+                if (tool.id === 46) return ".doc,.docx";
+                if (tool.id === 47) return ".xls,.xlsx";
+                if (tool.id === 48) return "*";
+            }
+            
+            return ".pdf";
+        }
+
+        // Get supported formats text
+        function getSupportedFormats(tool) {
+            if (tool.category === "Convert TO PDF") {
+                if (tool.name.includes("Word")) return "DOC, DOCX";
+                if (tool.name.includes("PowerPoint")) return "PPT, PPTX";
+                if (tool.name.includes("Excel")) return "XLS, XLSX";
+                if (tool.name.includes("JPG")) return "JPG, JPEG";
+                if (tool.name.includes("PNG")) return "PNG";
+                if (tool.name.includes("HTML")) return "HTML, HTM";
+                if (tool.name.includes("Text")) return "TXT";
+                if (tool.name.includes("CSV")) return "CSV";
+            }
+            
+            return "PDF";
+        }
+
+        // Set up file upload functionality
+        function setupFileUpload() {
+            const fileUploadArea = document.getElementById('file-upload-area');
+            const fileInput = document.getElementById('file-input');
+            const browseBtn = document.getElementById('browse-btn');
+            const fileInfo = document.getElementById('file-info');
+            const removeFileBtn = document.getElementById('remove-file');
+            const processBtn = document.getElementById('process-btn');
+            
+            if (!fileUploadArea) return;
+            
+            // Browse button click
+            browseBtn.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            // File input change
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    handleFileSelect(e.target.files[0]);
+                }
+            });
+            
+            // Drag and drop
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, preventDefaults, false);
+            });
+            
+            function preventDefaults(e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+            
+            ['dragenter', 'dragover'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, highlight, false);
+            });
+            
+            ['dragleave', 'drop'].forEach(eventName => {
+                fileUploadArea.addEventListener(eventName, unhighlight, false);
+            });
+            
+            function highlight() {
+                fileUploadArea.classList.add('drag-over');
+            }
+            
+            function unhighlight() {
+                fileUploadArea.classList.remove('drag-over');
+            }
+            
+            // Handle drop
+            fileUploadArea.addEventListener('drop', (e) => {
+                const dt = e.dataTransfer;
+                const files = dt.files;
+                
+                if (files.length > 0) {
+                    handleFileSelect(files[0]);
+                }
+            });
+            
+            // Remove file
+            if (removeFileBtn) {
+                removeFileBtn.addEventListener('click', () => {
+                    fileInput.value = '';
+                    fileInfo.classList.add('hidden');
+                    processBtn.disabled = true;
+                    fileUploadArea.classList.remove('hidden');
+                });
+            }
+            
+            // Handle file selection
+            function handleFileSelect(file) {
+                // Validate file size (2GB max)
+                if (file.size > 2 * 1024 * 1024 * 1024) {
+                    alert('File size exceeds 2GB limit. Please choose a smaller file.');
+                    return;
+                }
+                
+                // Validate file type
+                const acceptedTypes = getFileAcceptType(currentTool);
+                if (acceptedTypes !== "*") {
+                    const fileExt = '.' + file.name.split('.').pop().toLowerCase();
+                    const acceptedExts = acceptedTypes.split(',').map(ext => ext.trim());
+                    
+                    if (!acceptedExts.some(ext => fileExt === ext.toLowerCase())) {
+                        alert(`Unsupported file type. Please upload a ${getSupportedFormats(currentTool)} file.`);
+                        return;
+                    }
+                }
+                
+                // Display file info
+                document.getElementById('file-name').textContent = file.name;
+                document.getElementById('file-size').textContent = formatFileSize(file.size);
+                
+                fileInfo.classList.remove('hidden');
+                fileUploadArea.classList.add('hidden');
+                processBtn.disabled = false;
+            }
+        }
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Process file (simulate processing)
+        function processFile() {
+            const processBtn = document.getElementById('process-btn');
+            const resultSection = document.getElementById('result-section');
+            
+            // Disable button and show processing state
+            processBtn.disabled = true;
+            processBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Processing...';
+            
+            // Simulate processing time
+            setTimeout(() => {
+                // Show success message
+                resultSection.classList.remove('hidden');
+                
+                // Reset process button
+                processBtn.disabled = false;
+                processBtn.textContent = `${currentTool.action} PDF Again`;
+                
+                // Scroll to result
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                
+                // Set up download button
+                const downloadBtn = document.getElementById('download-btn');
+                downloadBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    // In a real implementation, this would download the processed file
+                    alert(`In a real implementation, this would download the ${currentTool.name} result.`);
+                });
+            }, 2000);
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Toggle tools menu
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toolsMenu.classList.toggle('hidden');
+            });
+            
+            // Close tools menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!toolsMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                    toolsMenu.classList.add('hidden');
+                }
+            });
+            
+            // Logo click returns to home
+            logo.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToHomePage();
+            });
+            
+            // Back to home from tool page (will be added when tool page is generated)
+            document.addEventListener('click', (e) => {
+                if (e.target && e.target.id === 'back-to-home') {
+                    goToHomePage();
+                }
+            });
+            
+            // Search functionality
+            const searchInput = document.querySelector('input[type="text"]');
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const searchTerm = e.target.value.toLowerCase();
+                    
+                    if (searchTerm.length > 0) {
+                        // Filter tools
+                        const filteredTools = allTools.filter(tool => 
+                            tool.name.toLowerCase().includes(searchTerm) || 
+                            tool.desc.toLowerCase().includes(searchTerm)
+                        );
+                        
+                        // Display filtered tools
+                        toolsContainer.innerHTML = '';
+                        filteredTools.forEach(tool => {
+                            const toolCard = createToolCard(tool);
+                            toolsContainer.appendChild(toolCard);
+                        });
+                        
+                        // Hide infinite scroll loader
+                        document.getElementById('infinite-scroll-loader').classList.remove('active');
+                    } else {
+                        // Reset to all tools
+                        displayedTools = 15;
+                        populateToolsGrid();
+                        document.getElementById('infinite-scroll-loader').classList.add('active');
+                    }
+                });
+            }
+        }
+
+        // Go to home page
+        function goToHomePage() {
+            homePage.classList.remove('hidden');
+            toolPage.classList.add('hidden');
+            currentTool = null;
+            
+            // Reset search if needed
+            const searchInput = document.querySelector('input[type="text"]');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+            
+            // Reset displayed tools
+            displayedTools = 15;
+            populateToolsGrid();
+            
+            // Show infinite scroll loader
+            document.getElementById('infinite-scroll-loader').classList.add('active');
+        }
+
+        // Set up infinite scroll
+        function setupInfiniteScroll() {
+            window.addEventListener('scroll', () => {
+                if (isLoading) return;
+                
+                const scrollPosition = window.innerHeight + window.scrollY;
+                const pageHeight = document.documentElement.scrollHeight;
+                const threshold = 100; // pixels from bottom
+                
+                if (scrollPosition >= pageHeight - threshold && displayedTools < allTools.length) {
+                    loadMoreTools();
+                }
+            });
+        }
+
+        // Load more tools for infinite scroll
+        function loadMoreTools() {
+            isLoading = true;
+            
+            // Show loader
+            const loader = document.getElementById('infinite-scroll-loader');
+            loader.classList.add('active');
+            
+            // Simulate loading delay
+            setTimeout(() => {
+                // Increase number of displayed tools
+                displayedTools = Math.min(displayedTools + 9, allTools.length);
+                
+                // Add more tools
+                for (let i = displayedTools - 9; i < displayedTools; i++) {
+                    if (allTools[i]) {
+                        const toolCard = createToolCard(allTools[i]);
+                        toolsContainer.appendChild(toolCard);
+                    }
+                }
+                
+                // Hide loader
+                loader.classList.remove('active');
+                isLoading = false;
+                
+                // If all tools are displayed, hide loader completely
+                if (displayedTools >= allTools.length) {
+                    loader.classList.remove('active');
+                }
+            }, 800);
+        }
+    </script>
+</body>
+</html>
