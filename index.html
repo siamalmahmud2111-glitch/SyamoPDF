@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Premium PDF Tools | 100% Free PDF Editor & Converter</title>
+    <title>Premium PDF Tools | 50+ Free PDF Editor & Converter</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,22 +18,24 @@
         }
         
         :root {
-            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            --shadow-card-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-card-hover: 0 12px 24px rgba(0, 0, 0, 0.08);
         }
         
         .card-hover {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #f0f0f0;
         }
         
         .card-hover:hover {
-            transform: translateY(-4px);
+            transform: translateY(-2px);
             box-shadow: var(--shadow-card-hover);
+            border-color: #e0e0e0;
         }
         
         .menu-slide-over {
             transform: translateX(100%);
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
         .menu-slide-over.open {
@@ -45,16 +47,48 @@
             -webkit-backdrop-filter: blur(8px);
         }
         
-        .search-highlight {
-            background-color: rgba(255, 255, 0, 0.2);
-            padding: 0 2px;
-            border-radius: 2px;
+        .ad-placeholder {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 1px dashed #ced4da;
+            color: #6c757d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            border-radius: 12px;
         }
         
-        .fade-out {
-            opacity: 0.3;
-            transform: scale(0.95);
-            transition: all 0.3s ease;
+        .ad-placeholder i {
+            opacity: 0.7;
+        }
+        
+        .search-highlight {
+            background-color: rgba(0, 123, 255, 0.1);
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        
+        .tool-grid {
+            display: grid;
+            gap: 24px;
+        }
+        
+        @media (min-width: 640px) {
+            .tool-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .tool-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        @media (min-width: 1280px) {
+            .tool-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
         
         .sticky-ad {
@@ -67,34 +101,18 @@
                 display: none;
             }
         }
-        
-        .ad-placeholder {
-            background: linear-gradient(90deg, #f3f4f6 0%, #e5e7eb 100%);
-            border: 2px dashed #d1d5db;
-            color: #6b7280;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 500;
-        }
-        
-        .dark .ad-placeholder {
-            background: linear-gradient(90deg, #374151 0%, #4b5563 100%);
-            border-color: #4b5563;
-            color: #9ca3af;
-        }
     </style>
 </head>
 <body class="bg-white text-gray-800 min-h-screen flex flex-col">
     <!-- Header -->
-    <header class="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
         <div class="container mx-auto px-4 py-3">
             <div class="flex items-center justify-between">
                 <!-- Logo -->
                 <div class="flex-shrink-0">
                     <a href="index.html" class="flex items-center">
                         <img src="https://i.supaimg.com/297f2c25-5c35-45df-8f3d-7e429de6a8c3.png" 
-                             alt="Premium PDF Tools Logo" 
+                             alt="Premium PDF Tools" 
                              class="h-10 w-auto">
                     </a>
                 </div>
@@ -108,7 +126,7 @@
                         <input 
                             type="text" 
                             id="search-input" 
-                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 placeholder-gray-500"
+                            class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 placeholder-gray-500"
                             placeholder="Search 50+ PDF tools..."
                             autocomplete="off"
                         >
@@ -123,14 +141,14 @@
                 <!-- Right side controls -->
                 <div class="flex items-center space-x-3">
                     <!-- Mobile Search Toggle -->
-                    <button id="mobile-search-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition">
+                    <button id="mobile-search-toggle" class="lg:hidden p-2 rounded-lg hover:bg-gray-50 transition">
                         <i class="fas fa-search text-gray-600"></i>
                     </button>
                     
                     <!-- Premium 3-Dot Menu -->
                     <div class="relative">
-                        <button id="menu-toggle" class="p-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 transition-all duration-300">
-                            <i class="fas fa-ellipsis-v text-gray-700 text-lg"></i>
+                        <button id="menu-toggle" class="p-2.5 rounded-xl hover:bg-gray-50 transition-all duration-300">
+                            <i class="fas fa-ellipsis-v text-gray-700"></i>
                         </button>
                     </div>
                 </div>
@@ -145,7 +163,7 @@
                     <input 
                         type="text" 
                         id="mobile-search-input" 
-                        class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 placeholder-gray-500"
+                        class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 placeholder-gray-500"
                         placeholder="Search 50+ PDF tools..."
                         autocomplete="off"
                     >
@@ -154,32 +172,45 @@
         </div>
     </header>
 
-    <!-- Top Ad Placeholder (728x90 Leaderboard) -->
-    <div class="w-full bg-gray-50 border-y border-gray-200">
-        <div class="container mx-auto px-4 py-3">
-            <div id="top-ad" class="ad-placeholder w-full h-24 rounded-lg">
+    <!-- Header Ad Placeholder (728x90 Leaderboard) -->
+    <div class="w-full bg-gray-50 border-b border-gray-100">
+        <div class="container mx-auto px-4 py-4">
+            <div id="header-ad" class="ad-placeholder w-full h-24">
                 <div class="text-center">
-                    <i class="fas fa-ad text-2xl mb-2 text-gray-400"></i>
-                    <p class="text-sm">Leaderboard Ad (728x90)</p>
-                    <p class="text-xs mt-1">Advertisement</p>
+                    <i class="fas fa-ad text-2xl mb-2"></i>
+                    <p class="text-sm font-medium">728x90 Leaderboard Ad</p>
                 </div>
             </div>
         </div>
     </div>
 
     <!-- Slide-over Menu -->
-    <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-[60] hidden transition-opacity duration-300"></div>
-    <div id="menu-slide" class="menu-slide-over fixed top-0 right-0 h-full w-full max-w-md bg-white/95 backdrop-blur-menu z-[70] shadow-2xl overflow-y-auto">
+    <div id="menu-overlay" class="fixed inset-0 bg-black/40 z-[60] hidden transition-opacity duration-300"></div>
+    <div id="menu-slide" class="menu-slide-over fixed top-0 right-0 h-full w-full max-w-md bg-white z-[70] shadow-xl overflow-y-auto">
         <div class="p-6">
             <!-- Menu Header -->
             <div class="flex items-center justify-between mb-8">
                 <div>
-                    <h2 class="text-2xl font-bold text-blue-600">All Tools</h2>
-                    <p class="text-gray-500 text-sm mt-1">50+ premium PDF utilities</p>
+                    <h2 class="text-2xl font-bold text-gray-900">All 50 Tools</h2>
+                    <p class="text-gray-500 text-sm mt-1">Premium PDF utilities</p>
                 </div>
                 <button id="menu-close" class="p-2 rounded-lg hover:bg-gray-100 transition">
                     <i class="fas fa-times text-xl text-gray-600"></i>
                 </button>
+            </div>
+            
+            <!-- Search in Menu -->
+            <div class="relative mb-6">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i class="fas fa-search text-gray-400"></i>
+                </div>
+                <input 
+                    type="text" 
+                    id="menu-search-input" 
+                    class="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-500"
+                    placeholder="Search in menu..."
+                    autocomplete="off"
+                >
             </div>
             
             <!-- Categories & Tools -->
@@ -187,17 +218,11 @@
                 <!-- Categories will be populated by JavaScript -->
             </div>
             
-            <!-- Footer -->
+            <!-- Menu Footer -->
             <div class="mt-12 pt-6 border-t border-gray-200">
-                <div class="flex flex-col space-y-4">
-                    <a href="x" class="text-gray-600 hover:text-blue-600 transition flex items-center">
-                        <i class="fas fa-shield-alt mr-3"></i>
-                        Privacy & Security
-                    </a>
-                    <div class="text-sm text-gray-500">
-                        <p>All tools are 100% free</p>
-                        <p>No registration required</p>
-                    </div>
+                <div class="text-sm text-gray-500">
+                    <p class="mb-2">✓ 100% Free & Secure</p>
+                    <p>✓ No Registration Required</p>
                 </div>
             </div>
         </div>
@@ -206,22 +231,22 @@
     <!-- Main Content -->
     <main class="flex-grow">
         <!-- Hero Section -->
-        <section class="py-12 bg-gradient-to-b from-blue-50 to-white">
+        <section class="py-12">
             <div class="container mx-auto px-4">
                 <div class="max-w-3xl mx-auto text-center">
-                    <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
-                        Every tool you need to work with PDFs in one place.
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-900 leading-tight">
+                        Every tool you need to use PDFs, at your fingertips.
                     </h1>
-                    <p class="text-xl text-gray-600 mb-8">
-                        100% FREE and easy to use! Merge, split, compress, convert, rotate, and unlock PDFs with just a few clicks.
+                    <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">
+                        100% FREE, secure, and easy to use. Merge, convert, compress, and edit your PDFs in seconds.
                     </p>
-                    <div class="flex flex-wrap justify-center gap-4">
-                        <a href="#tools" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition shadow-md">
-                            <i class="fas fa-play-circle mr-2"></i>
-                            Start Using Tools
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="#tools-grid" class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition shadow-sm">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Get Started Free
                         </a>
-                        <a href="#tools" class="px-6 py-3 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-50 transition border border-blue-600">
-                            <i class="fas fa-list mr-2"></i>
+                        <a href="#tools-grid" class="px-6 py-3 bg-white text-gray-700 font-semibold rounded-lg hover:bg-gray-50 transition border border-gray-300">
+                            <i class="fas fa-eye mr-2"></i>
                             Browse All Tools
                         </a>
                     </div>
@@ -230,17 +255,16 @@
         </section>
 
         <!-- Main Content with Side Ads -->
-        <div class="container mx-auto px-4 py-8" id="tools">
+        <div class="container mx-auto px-4 py-8">
             <div class="flex flex-col lg:flex-row gap-8">
                 <!-- Left Sidebar Ad (Desktop) -->
-                <div class="hidden lg:block w-64 flex-shrink-0">
+                <div class="hidden lg:block w-72 flex-shrink-0">
                     <div class="sticky-ad">
-                        <div id="side-ad-left" class="ad-placeholder w-full h-600 rounded-lg mb-6">
+                        <div id="side-ad-left" class="ad-placeholder w-full h-600 mb-6">
                             <div class="text-center p-4">
-                                <i class="fas fa-ad text-3xl mb-3 text-gray-400"></i>
-                                <p class="text-sm">Skyscraper Ad</p>
-                                <p class="text-xs mt-1">(160x600)</p>
-                                <p class="text-xs mt-2">Advertisement</p>
+                                <i class="fas fa-ad text-3xl mb-3"></i>
+                                <p class="text-sm font-medium">Skyscraper Ad</p>
+                                <p class="text-xs mt-1 opacity-75">300x600</p>
                             </div>
                         </div>
                     </div>
@@ -249,16 +273,24 @@
                 <!-- Main Tools Grid -->
                 <div class="flex-grow">
                     <!-- Search Results Info -->
-                    <div id="search-info" class="mb-6 hidden">
-                        <p class="text-gray-600">
-                            Showing <span id="match-count" class="font-semibold text-blue-600">0</span> results
-                            for "<span id="search-query" class="font-semibold"></span>"
-                        </p>
+                    <div id="search-info" class="mb-8 hidden">
+                        <div class="bg-blue-50 border border-blue-100 rounded-lg p-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-search text-blue-500 mr-3"></i>
+                                <div>
+                                    <p class="text-blue-800 font-medium">
+                                        Found <span id="match-count" class="text-blue-600">0</span> results for 
+                                        "<span id="search-query" class="font-semibold"></span>"
+                                    </p>
+                                    <p class="text-blue-600 text-sm mt-1">Matching tools are sorted to the top</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     
-                    <!-- Tool Categories -->
-                    <div id="tools-container">
-                        <!-- Tool sections will be populated by JavaScript -->
+                    <!-- Tools Grid -->
+                    <div id="tools-grid" class="tool-grid">
+                        <!-- Tool cards will be populated by JavaScript -->
                     </div>
                     
                     <!-- No Results Message -->
@@ -266,22 +298,24 @@
                         <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gray-100 mb-6">
                             <i class="fas fa-search text-3xl text-gray-400"></i>
                         </div>
-                        <h3 class="text-xl font-semibold text-gray-700 mb-2">No tools found</h3>
-                        <p class="text-gray-500 max-w-md mx-auto">
-                            Try different keywords or browse all tools using the menu
+                        <h3 class="text-2xl font-semibold text-gray-700 mb-3">No tools found</h3>
+                        <p class="text-gray-500 max-w-md mx-auto mb-6">
+                            Try searching with different keywords or browse all tools from the menu
                         </p>
+                        <button id="clear-search-main" class="px-5 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg transition">
+                            Clear Search
+                        </button>
                     </div>
                 </div>
                 
                 <!-- Right Sidebar Ad (Desktop) -->
-                <div class="hidden lg:block w-64 flex-shrink-0">
+                <div class="hidden lg:block w-72 flex-shrink-0">
                     <div class="sticky-ad">
-                        <div id="side-ad-right" class="ad-placeholder w-full h-600 rounded-lg mb-6">
+                        <div id="side-ad-right" class="ad-placeholder w-full h-600 mb-6">
                             <div class="text-center p-4">
-                                <i class="fas fa-ad text-3xl mb-3 text-gray-400"></i>
-                                <p class="text-sm">Skyscraper Ad</p>
-                                <p class="text-xs mt-1">(160x600)</p>
-                                <p class="text-xs mt-2">Advertisement</p>
+                                <i class="fas fa-ad text-3xl mb-3"></i>
+                                <p class="text-sm font-medium">Skyscraper Ad</p>
+                                <p class="text-xs mt-1 opacity-75">300x600</p>
                             </div>
                         </div>
                     </div>
@@ -290,16 +324,15 @@
         </div>
     </main>
 
-    <!-- Bottom Ad Placeholder -->
-    <div class="bg-gray-50 border-t border-gray-200 py-8">
+    <!-- Footer Ad Placeholder -->
+    <div class="bg-gray-50 border-t border-gray-100 py-10">
         <div class="container mx-auto px-4">
-            <div class="max-w-md mx-auto">
-                <div id="bottom-ad" class="ad-placeholder w-full h-250 rounded-lg">
-                    <div class="text-center p-6">
-                        <i class="fas fa-ad text-3xl mb-3 text-gray-400"></i>
-                        <p class="text-sm">Responsive Ad</p>
-                        <p class="text-xs mt-1">(300x250 or responsive)</p>
-                        <p class="text-xs mt-2">Advertisement</p>
+            <div class="max-w-4xl mx-auto">
+                <div id="footer-ad" class="ad-placeholder w-full h-250">
+                    <div class="text-center p-8">
+                        <i class="fas fa-ad text-4xl mb-4"></i>
+                        <p class="text-lg font-medium mb-2">Responsive Ad Unit</p>
+                        <p class="text-sm opacity-75">300x250 or responsive</p>
                     </div>
                 </div>
             </div>
@@ -308,49 +341,55 @@
 
     <!-- Footer -->
     <footer class="bg-gray-900 text-white">
-        <div class="container mx-auto px-4 py-8">
-            <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="container mx-auto px-4 py-12">
+            <div class="flex flex-col lg:flex-row justify-between items-center">
                 <!-- Logo and Tagline -->
-                <div class="mb-6 md:mb-0 text-center md:text-left">
-                    <div class="flex items-center justify-center md:justify-start mb-3">
+                <div class="mb-8 lg:mb-0 text-center lg:text-left">
+                    <div class="flex items-center justify-center lg:justify-start mb-4">
                         <img src="https://i.supaimg.com/297f2c25-5c35-45df-8f3d-7e429de6a8c3.png" 
-                             alt="Premium PDF Tools Logo" 
-                             class="h-8 w-auto invert">
+                             alt="Premium PDF Tools" 
+                             class="h-8 w-auto invert opacity-90">
                     </div>
-                    <p class="text-sm text-gray-400">
-                        Professional PDF tools for everyone
+                    <p class="text-gray-400 text-sm max-w-xs">
+                        Professional PDF tools for everyone. 100% free, secure, and easy to use.
                     </p>
                 </div>
                 
-                <!-- Social Links -->
-                <div class="flex items-center space-x-6 mb-6 md:mb-0">
-                    <a href="https://youtube.com/@SyamoPDF" target="_blank" 
-                       class="text-gray-400 hover:text-red-400 transition transform hover:-translate-y-1 duration-200">
-                        <i class="fab fa-youtube text-xl"></i>
-                        <span class="sr-only">YouTube</span>
-                    </a>
-                    <a href="https://tiktok.com/@syamopdf" target="_blank" 
-                       class="text-gray-400 hover:text-white transition transform hover:-translate-y-1 duration-200">
-                        <i class="fab fa-tiktok text-xl"></i>
-                        <span class="sr-only">TikTok</span>
-                    </a>
-                </div>
-                
-                <!-- Links and Copyright -->
-                <div class="text-center md:text-right">
-                    <div class="flex flex-wrap justify-center md:justify-end gap-4 mb-3">
-                        <a href="x" class="text-sm text-gray-400 hover:text-white transition">
-                            Privacy Policy
-                        </a>
-                        <a href="x" class="text-sm text-gray-400 hover:text-white transition">
-                            Terms & Conditions
-                        </a>
-                        <a href="mailto:syamopdf@gmail.com" class="text-sm text-gray-400 hover:text-white transition">
+                <!-- Contact & Social -->
+                <div class="mb-8 lg:mb-0 text-center">
+                    <div class="mb-6">
+                        <a href="mailto:syamopdf@gmail.com" class="text-gray-300 hover:text-white transition font-medium inline-flex items-center">
+                            <i class="fas fa-envelope mr-2"></i>
                             syamopdf@gmail.com
                         </a>
                     </div>
-                    <div class="text-sm text-gray-500">
-                        © 2025 — All Rights Reserved
+                    <div class="flex justify-center space-x-6">
+                        <a href="https://youtube.com/@SyamoPDF" target="_blank" 
+                           class="text-gray-400 hover:text-red-400 transition text-xl">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://tiktok.com/@syamopdf" target="_blank" 
+                           class="text-gray-400 hover:text-white transition text-xl">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Links -->
+                <div class="text-center lg:text-right">
+                    <div class="flex flex-wrap justify-center lg:justify-end gap-6 mb-6">
+                        <a href="x" class="text-gray-400 hover:text-white transition">
+                            Privacy Policy
+                        </a>
+                        <a href="x" class="text-gray-400 hover:text-white transition">
+                            Terms & Conditions
+                        </a>
+                        <a href="#tools-grid" class="text-gray-400 hover:text-white transition">
+                            All Tools
+                        </a>
+                    </div>
+                    <div class="text-gray-500 text-sm">
+                        © 2025 Premium PDF Tools. All rights reserved.
                     </div>
                 </div>
             </div>
@@ -361,71 +400,65 @@
     <script>
         // Tool data - 50 premium tools with categories
         const toolsData = [
-            // Category: PDF Basic Tools (12 tools)
-            { id: 1, name: "Merge PDF", description: "Combine multiple PDF files into one document", category: "PDF Basic Tools", icon: "fa-layer-group", color: "bg-red-500", link: "x" },
-            { id: 2, name: "Split PDF", description: "Divide a PDF into multiple files or extract pages", category: "PDF Basic Tools", icon: "fa-cut", color: "bg-orange-500", link: "x" },
-            { id: 3, name: "Compress PDF", description: "Reduce PDF file size while preserving quality", category: "PDF Basic Tools", icon: "fa-compress-alt", color: "bg-amber-500", link: "x" },
-            { id: 4, name: "Repair PDF", description: "Fix corrupted or damaged PDF files", category: "PDF Basic Tools", icon: "fa-wrench", color: "bg-yellow-500", link: "x" },
-            { id: 5, name: "Organize PDF", description: "Rearrange, delete, or insert pages in PDF", category: "PDF Basic Tools", icon: "fa-th-large", color: "bg-lime-500", link: "x" },
-            { id: 6, name: "Rotate PDF", description: "Rotate PDF pages to correct orientation", category: "PDF Basic Tools", icon: "fa-redo-alt", color: "bg-green-500", link: "x" },
-            { id: 7, name: "Add Page Numbers", description: "Add automatic page numbering to PDF", category: "PDF Basic Tools", icon: "fa-hashtag", color: "bg-emerald-500", link: "x" },
-            { id: 8, name: "Add Watermark", description: "Add text or image watermarks to PDF", category: "PDF Basic Tools", icon: "fa-tint", color: "bg-teal-500", link: "x" },
-            { id: 9, name: "Remove Watermark", description: "Remove watermarks from PDF documents", category: "PDF Basic Tools", icon: "fa-eraser", color: "bg-cyan-500", link: "x" },
-            { id: 10, name: "Protect PDF", description: "Add password protection to PDF files", category: "PDF Basic Tools", icon: "fa-lock", color: "bg-blue-500", link: "x" },
-            { id: 11, name: "Unlock PDF", description: "Remove password protection from PDF", category: "PDF Basic Tools", icon: "fa-unlock", color: "bg-indigo-500", link: "x" },
-            { id: 12, name: "PDF to PDF/A", description: "Convert to PDF/A format for archiving", category: "PDF Basic Tools", icon: "fa-file-archive", color: "bg-violet-500", link: "x" },
+            // Category: Essential PDF (11 tools)
+            { id: 1, name: "Merge PDF", description: "Combine multiple PDF files into one document", category: "Essential PDF", icon: "fa-layer-group", color: "bg-red-500", link: "x" },
+            { id: 2, name: "Split PDF", description: "Divide a PDF into multiple files or extract pages", category: "Essential PDF", icon: "fa-cut", color: "bg-orange-500", link: "x" },
+            { id: 3, name: "Compress PDF", description: "Reduce PDF file size while preserving quality", category: "Essential PDF", icon: "fa-compress-alt", color: "bg-amber-500", link: "x" },
+            { id: 4, name: "Repair PDF", description: "Fix corrupted or damaged PDF files", category: "Essential PDF", icon: "fa-wrench", color: "bg-yellow-500", link: "x" },
+            { id: 5, name: "Organize PDF", description: "Rearrange, delete, or insert pages in PDF", category: "Essential PDF", icon: "fa-th-large", color: "bg-lime-500", link: "x" },
+            { id: 6, name: "Rotate PDF", description: "Rotate PDF pages to correct orientation", category: "Essential PDF", icon: "fa-redo-alt", color: "bg-green-500", link: "x" },
+            { id: 7, name: "Add Page Numbers", description: "Add automatic page numbering to PDF", category: "Essential PDF", icon: "fa-hashtag", color: "bg-emerald-500", link: "x" },
+            { id: 8, name: "Watermark PDF", description: "Add text or image watermarks to PDF", category: "Essential PDF", icon: "fa-tint", color: "bg-teal-500", link: "x" },
+            { id: 9, name: "Protect PDF", description: "Add password protection to PDF files", category: "Essential PDF", icon: "fa-lock", color: "bg-blue-500", link: "x" },
+            { id: 10, name: "Unlock PDF", description: "Remove password protection from PDF", category: "Essential PDF", icon: "fa-unlock", color: "bg-indigo-500", link: "x" },
+            { id: 11, name: "PDF to PDF/A", description: "Convert to PDF/A format for archiving", category: "Essential PDF", icon: "fa-file-archive", color: "bg-violet-500", link: "x" },
             
             // Category: Convert FROM PDF (8 tools)
-            { id: 13, name: "PDF to Word", description: "Convert PDF files to editable Word documents", category: "Convert FROM PDF", icon: "fa-file-word", color: "bg-blue-600", link: "x" },
-            { id: 14, name: "PDF to PowerPoint", description: "Convert PDF to PowerPoint presentations", category: "Convert FROM PDF", icon: "fa-file-powerpoint", color: "bg-orange-600", link: "x" },
-            { id: 15, name: "PDF to Excel", description: "Convert PDF tables to Excel spreadsheets", category: "Convert FROM PDF", icon: "fa-file-excel", color: "bg-green-600", link: "x" },
-            { id: 16, name: "PDF to JPG", description: "Convert PDF pages to JPG images", category: "Convert FROM PDF", icon: "fa-file-image", color: "bg-yellow-600", link: "x" },
-            { id: 17, name: "PDF to PNG", description: "Convert PDF to PNG images with transparency", category: "Convert FROM PDF", icon: "fa-image", color: "bg-pink-600", link: "x" },
-            { id: 18, name: "PDF to HTML", description: "Convert PDF files to HTML web pages", category: "Convert FROM PDF", icon: "fa-code", color: "bg-red-600", link: "x" },
-            { id: 19, name: "PDF to Text", description: "Extract text content from PDF files", category: "Convert FROM PDF", icon: "fa-file-alt", color: "bg-gray-600", link: "x" },
-            { id: 20, name: "PDF to CSV", description: "Convert PDF tables to CSV data files", category: "Convert FROM PDF", icon: "fa-file-csv", color: "bg-emerald-600", link: "x" },
+            { id: 12, name: "PDF to Word", description: "Convert PDF files to editable Word documents", category: "Convert FROM PDF", icon: "fa-file-word", color: "bg-blue-600", link: "x" },
+            { id: 13, name: "PDF to PowerPoint", description: "Convert PDF to PowerPoint presentations", category: "Convert FROM PDF", icon: "fa-file-powerpoint", color: "bg-orange-600", link: "x" },
+            { id: 14, name: "PDF to Excel", description: "Convert PDF tables to Excel spreadsheets", category: "Convert FROM PDF", icon: "fa-file-excel", color: "bg-green-600", link: "x" },
+            { id: 15, name: "PDF to JPG", description: "Convert PDF pages to JPG images", category: "Convert FROM PDF", icon: "fa-file-image", color: "bg-yellow-600", link: "x" },
+            { id: 16, name: "PDF to PNG", description: "Convert PDF to PNG images with transparency", category: "Convert FROM PDF", icon: "fa-image", color: "bg-pink-600", link: "x" },
+            { id: 17, name: "PDF to HTML", description: "Convert PDF files to HTML web pages", category: "Convert FROM PDF", icon: "fa-code", color: "bg-red-600", link: "x" },
+            { id: 18, name: "PDF to Text", description: "Extract text content from PDF files", category: "Convert FROM PDF", icon: "fa-file-alt", color: "bg-gray-600", link: "x" },
+            { id: 19, name: "PDF to CSV", description: "Convert PDF tables to CSV data files", category: "Convert FROM PDF", icon: "fa-file-csv", color: "bg-emerald-600", link: "x" },
             
             // Category: Convert TO PDF (8 tools)
-            { id: 21, name: "Word to PDF", description: "Convert Word documents to PDF format", category: "Convert TO PDF", icon: "fa-file-word", color: "bg-blue-700", link: "x" },
-            { id: 22, name: "PowerPoint to PDF", description: "Convert PowerPoint presentations to PDF", category: "Convert TO PDF", icon: "fa-file-powerpoint", color: "bg-orange-700", link: "x" },
-            { id: 23, name: "Excel to PDF", description: "Convert Excel spreadsheets to PDF", category: "Convert TO PDF", icon: "fa-file-excel", color: "bg-green-700", link: "x" },
-            { id: 24, name: "JPG to PDF", description: "Convert JPG images to PDF documents", category: "Convert TO PDF", icon: "fa-file-image", color: "bg-yellow-700", link: "x" },
-            { id: 25, name: "PNG to PDF", description: "Convert PNG images to PDF documents", category: "Convert TO PDF", icon: "fa-image", color: "bg-pink-700", link: "x" },
-            { id: 26, name: "HTML to PDF", description: "Convert HTML web pages to PDF", category: "Convert TO PDF", icon: "fa-code", color: "bg-red-700", link: "x" },
-            { id: 27, name: "Text to PDF", description: "Convert text files to PDF documents", category: "Convert TO PDF", icon: "fa-file-alt", color: "bg-gray-700", link: "x" },
-            { id: 28, name: "CSV to PDF", description: "Convert CSV data files to PDF", category: "Convert TO PDF", icon: "fa-file-csv", color: "bg-emerald-700", link: "x" },
+            { id: 20, name: "Word to PDF", description: "Convert Word documents to PDF format", category: "Convert TO PDF", icon: "fa-file-word", color: "bg-blue-700", link: "x" },
+            { id: 21, name: "PowerPoint to PDF", description: "Convert PowerPoint presentations to PDF", category: "Convert TO PDF", icon: "fa-file-powerpoint", color: "bg-orange-700", link: "x" },
+            { id: 22, name: "Excel to PDF", description: "Convert Excel spreadsheets to PDF", category: "Convert TO PDF", icon: "fa-file-excel", color: "bg-green-700", link: "x" },
+            { id: 23, name: "JPG to PDF", description: "Convert JPG images to PDF documents", category: "Convert TO PDF", icon: "fa-file-image", color: "bg-yellow-700", link: "x" },
+            { id: 24, name: "PNG to PDF", description: "Convert PNG images to PDF documents", category: "Convert TO PDF", icon: "fa-image", color: "bg-pink-700", link: "x" },
+            { id: 25, name: "HTML to PDF", description: "Convert HTML web pages to PDF", category: "Convert TO PDF", icon: "fa-code", color: "bg-red-700", link: "x" },
+            { id: 26, name: "Text to PDF", description: "Convert text files to PDF documents", category: "Convert TO PDF", icon: "fa-file-alt", color: "bg-gray-700", link: "x" },
+            { id: 27, name: "CSV to PDF", description: "Convert CSV data files to PDF", category: "Convert TO PDF", icon: "fa-file-csv", color: "bg-emerald-700", link: "x" },
             
-            // Category: Advanced Tools (12 tools)
-            { id: 29, name: "Edit PDF", description: "Edit text and images in PDF documents", category: "Advanced Tools", icon: "fa-edit", color: "bg-purple-600", link: "x" },
-            { id: 30, name: "OCR PDF", description: "Convert scanned PDFs to searchable text", category: "Advanced Tools", icon: "fa-eye", color: "bg-teal-600", link: "x" },
-            { id: 31, name: "Sign PDF", description: "Add digital signatures to PDF documents", category: "Advanced Tools", icon: "fa-signature", color: "bg-blue-800", link: "x" },
-            { id: 32, name: "Scan to PDF", description: "Create PDFs from scanned documents", category: "Advanced Tools", icon: "fa-scanner", color: "bg-gray-800", link: "x" },
-            { id: 33, name: "Compare PDF", description: "Compare two PDF files and highlight differences", category: "Advanced Tools", icon: "fa-exchange-alt", color: "bg-indigo-600", link: "x" },
-            { id: 34, name: "Redact PDF", description: "Permanently remove sensitive information", category: "Advanced Tools", icon: "fa-marker", color: "bg-red-800", link: "x" },
-            { id: 35, name: "Crop PDF", description: "Crop PDF pages to remove unwanted margins", category: "Advanced Tools", icon: "fa-crop-alt", color: "bg-yellow-800", link: "x" },
-            { id: 36, name: "Split by Size", description: "Split PDF files by file size limits", category: "Advanced Tools", icon: "fa-weight", color: "bg-orange-800", link: "x" },
-            { id: 37, name: "Extract Images", description: "Extract all images from PDF documents", category: "Advanced Tools", icon: "fa-images", color: "bg-pink-800", link: "x" },
-            { id: 38, name: "Extract Pages", description: "Extract specific pages from PDF", category: "Advanced Tools", icon: "fa-copy", color: "bg-teal-700", link: "x" },
-            { id: 39, name: "PDF Metadata", description: "Edit PDF metadata and properties", category: "Advanced Tools", icon: "fa-info-circle", color: "bg-gray-500", link: "x" },
-            { id: 40, name: "Batch Watermark", description: "Add watermarks to multiple PDFs", category: "Advanced Tools", icon: "fa-tint", color: "bg-indigo-500", link: "x" },
+            // Category: Advanced Edit (12 tools)
+            { id: 28, name: "Edit PDF", description: "Edit text and images in PDF documents", category: "Advanced Edit", icon: "fa-edit", color: "bg-purple-600", link: "x" },
+            { id: 29, name: "OCR PDF", description: "Convert scanned PDFs to searchable text", category: "Advanced Edit", icon: "fa-eye", color: "bg-teal-600", link: "x" },
+            { id: 30, name: "Sign PDF", description: "Add digital signatures to PDF documents", category: "Advanced Edit", icon: "fa-signature", color: "bg-blue-800", link: "x" },
+            { id: 31, name: "Scan to PDF", description: "Create PDFs from scanned documents", category: "Advanced Edit", icon: "fa-scanner", color: "bg-gray-800", link: "x" },
+            { id: 32, name: "Compare PDF", description: "Compare two PDF files and highlight differences", category: "Advanced Edit", icon: "fa-exchange-alt", color: "bg-indigo-600", link: "x" },
+            { id: 33, name: "Redact PDF", description: "Permanently remove sensitive information", category: "Advanced Edit", icon: "fa-marker", color: "bg-red-800", link: "x" },
+            { id: 34, name: "Crop PDF", description: "Crop PDF pages to remove unwanted margins", category: "Advanced Edit", icon: "fa-crop-alt", color: "bg-yellow-800", link: "x" },
+            { id: 35, name: "Split by Size", description: "Split PDF files by file size limits", category: "Advanced Edit", icon: "fa-weight", color: "bg-orange-800", link: "x" },
+            { id: 36, name: "Extract Images", description: "Extract all images from PDF documents", category: "Advanced Edit", icon: "fa-images", color: "bg-pink-800", link: "x" },
+            { id: 37, name: "Merge Images", description: "Combine multiple images into single PDF", category: "Advanced Edit", icon: "fa-object-group", color: "bg-green-800", link: "x" },
+            { id: 38, name: "Extract Pages", description: "Extract specific pages from PDF", category: "Advanced Edit", icon: "fa-copy", color: "bg-teal-700", link: "x" },
+            { id: 39, name: "Rotate Pages", description: "Rotate individual pages in PDF", category: "Advanced Edit", icon: "fa-rotate", color: "bg-cyan-700", link: "x" },
             
-            // Category: Image & Optimization (7 tools)
-            { id: 41, name: "Image Compressor", description: "Compress image files for web", category: "Image & Optimization", icon: "fa-compress-arrows-alt", color: "bg-red-800", link: "x" },
-            { id: 42, name: "Image Resizer", description: "Resize image files to specific dimensions", category: "Image & Optimization", icon: "fa-expand-alt", color: "bg-yellow-800", link: "x" },
-            { id: 43, name: "Merge Images", description: "Combine multiple images into single PDF", category: "Image & Optimization", icon: "fa-object-group", color: "bg-green-800", link: "x" },
-            { id: 44, name: "File Size Reducer", description: "Reduce PDF file size from large to small", category: "Image & Optimization", icon: "fa-arrow-down", color: "bg-blue-900", link: "x" },
-            { id: 45, name: "File Size Enlarger", description: "Increase PDF file size from small to large", category: "Image & Optimization", icon: "fa-arrow-up", color: "bg-purple-800", link: "x" },
-            { id: 46, name: "PDF Optimizer", description: "Optimize PDF for web and mobile", category: "Image & Optimization", icon: "fa-bolt", color: "bg-amber-600", link: "x" },
-            { id: 47, name: "Quality Enhancer", description: "Enhance PDF quality and resolution", category: "Image & Optimization", icon: "fa-star", color: "bg-pink-600", link: "x" },
-            
-            // Category: Utilities (7 tools)
-            { id: 48, name: "Word to Excel", description: "Convert Word documents to Excel", category: "Utilities", icon: "fa-file-word", color: "bg-blue-500", link: "x" },
-            { id: 49, name: "Excel to Word", description: "Convert Excel spreadsheets to Word", category: "Utilities", icon: "fa-file-excel", color: "bg-green-500", link: "x" },
-            { id: 50, name: "Zip PDF", description: "Compress PDF files to ZIP archive", category: "Utilities", icon: "fa-file-archive", color: "bg-yellow-500", link: "x" },
-            { id: 51, name: "Unzip PDF", description: "Extract PDF files from ZIP archive", category: "Utilities", icon: "fa-file-archive", color: "bg-orange-500", link: "x" },
-            { id: 52, name: "Rename PDF", description: "Batch rename PDF files", category: "Utilities", icon: "fa-font", color: "bg-purple-500", link: "x" },
-            { id: 53, name: "Delete Pages", description: "Delete specific pages from PDF", category: "Utilities", icon: "fa-trash-alt", color: "bg-red-500", link: "x" },
-            { id: 54, name: "Reorder Pages", description: "Reorder pages in PDF document", category: "Utilities", icon: "fa-sort-amount-down", color: "bg-orange-500", link: "x" }
+            // Category: Specialized Utilities (11 tools)
+            { id: 40, name: "Add Background", description: "Add background to PDF pages", category: "Specialized Utilities", icon: "fa-square", color: "bg-purple-700", link: "x" },
+            { id: 41, name: "Remove Background", description: "Remove background from PDF pages", category: "Specialized Utilities", icon: "fa-square-minus", color: "bg-pink-700", link: "x" },
+            { id: 42, name: "Encrypt PDF", description: "Encrypt PDF with advanced security", category: "Specialized Utilities", icon: "fa-shield-alt", color: "bg-blue-900", link: "x" },
+            { id: 43, name: "Decrypt PDF", description: "Remove encryption from PDF files", category: "Specialized Utilities", icon: "fa-shield", color: "bg-indigo-900", link: "x" },
+            { id: 44, name: "Convert PDF to Image", description: "Convert PDF pages to image files", category: "Specialized Utilities", icon: "fa-file-image", color: "bg-yellow-900", link: "x" },
+            { id: 45, name: "Convert Image to PDF", description: "Convert images to PDF format", category: "Specialized Utilities", icon: "fa-image", color: "bg-pink-900", link: "x" },
+            { id: 46, name: "Word to Excel", description: "Convert Word documents to Excel", category: "Specialized Utilities", icon: "fa-file-word", color: "bg-blue-500", link: "x" },
+            { id: 47, name: "Excel to Word", description: "Convert Excel spreadsheets to Word", category: "Specialized Utilities", icon: "fa-file-excel", color: "bg-green-500", link: "x" },
+            { id: 48, name: "File Resize", description: "Resize PDF files (small ↔ large)", category: "Specialized Utilities", icon: "fa-expand-alt", color: "bg-orange-500", link: "x" },
+            { id: 49, name: "PDF Metadata", description: "Edit PDF metadata and properties", category: "Specialized Utilities", icon: "fa-info-circle", color: "bg-gray-500", link: "x" },
+            { id: 50, name: "PDF Watermark Batch", description: "Batch add watermarks to PDFs", category: "Specialized Utilities", icon: "fa-tint", color: "bg-indigo-500", link: "x" }
         ];
 
         // DOM Elements
@@ -433,7 +466,7 @@
         const mobileSearchInput = document.getElementById('mobile-search-input');
         const mobileSearchContainer = document.getElementById('mobile-search-container');
         const mobileSearchToggle = document.getElementById('mobile-search-toggle');
-        const toolsContainer = document.getElementById('tools-container');
+        const toolsGrid = document.getElementById('tools-grid');
         const noResults = document.getElementById('no-results');
         const searchInfo = document.getElementById('search-info');
         const matchCount = document.getElementById('match-count');
@@ -443,8 +476,14 @@
         const menuSlide = document.getElementById('menu-slide');
         const menuClose = document.getElementById('menu-close');
         const menuContent = document.getElementById('menu-content');
+        const menuSearchInput = document.getElementById('menu-search-input');
         const clearSearchBtn = document.getElementById('clear-search');
         const searchClear = document.getElementById('search-clear');
+        const clearSearchMainBtn = document.getElementById('clear-search-main');
+
+        // State
+        let allTools = [...toolsData];
+        let currentSearchTerm = '';
 
         // Initialize
         function init() {
@@ -458,6 +497,7 @@
             // Search functionality
             searchInput.addEventListener('input', handleSearch);
             mobileSearchInput.addEventListener('input', handleSearch);
+            menuSearchInput.addEventListener('input', handleMenuSearch);
             
             // Mobile search toggle
             mobileSearchToggle.addEventListener('click', () => {
@@ -471,21 +511,23 @@
             clearSearchBtn?.addEventListener('click', () => {
                 searchInput.value = '';
                 mobileSearchInput.value = '';
+                menuSearchInput.value = '';
                 handleSearch({ target: searchInput });
                 searchClear.classList.add('hidden');
+            });
+            
+            // Clear search from main button
+            clearSearchMainBtn?.addEventListener('click', () => {
+                searchInput.value = '';
+                mobileSearchInput.value = '';
+                menuSearchInput.value = '';
+                handleSearch({ target: searchInput });
             });
             
             // Menu functionality
             menuToggle.addEventListener('click', openMenu);
             menuOverlay.addEventListener('click', closeMenu);
             menuClose.addEventListener('click', closeMenu);
-            
-            // Close menu on Escape key
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape') {
-                    closeMenu();
-                }
-            });
             
             // Show/hide search clear button
             searchInput.addEventListener('input', (e) => {
@@ -495,15 +537,153 @@
                     searchClear.classList.add('hidden');
                 }
             });
+            
+            // Close menu on Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeMenu();
+                }
+            });
         }
 
-        // Render tools by category
-        function renderTools(filter = '') {
-            toolsContainer.innerHTML = '';
+        // Render tools grid
+        function renderTools() {
+            toolsGrid.innerHTML = '';
             
+            // Sort tools: matching ones first, then by category
+            const sortedTools = sortToolsForDisplay(allTools, currentSearchTerm);
+            
+            if (sortedTools.length === 0) {
+                noResults.classList.remove('hidden');
+                searchInfo.classList.add('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            
+            // Render tools with ad breaks
+            let toolCount = 0;
+            let adCount = 0;
+            
+            sortedTools.forEach((tool, index) => {
+                // Add tool card
+                const toolCard = createToolCard(tool);
+                toolsGrid.appendChild(toolCard);
+                toolCount++;
+                
+                // Insert ad after every 15 tools
+                if (toolCount % 15 === 0 && index < sortedTools.length - 1) {
+                    adCount++;
+                    const adBreak = createAdBreak(adCount);
+                    toolsGrid.appendChild(adBreak);
+                }
+            });
+            
+            // Update search info
+            if (currentSearchTerm) {
+                searchInfo.classList.remove('hidden');
+                matchCount.textContent = sortedTools.length;
+                searchQuery.textContent = currentSearchTerm;
+            } else {
+                searchInfo.classList.add('hidden');
+            }
+        }
+
+        // Sort tools for display (matching first, then by category)
+        function sortToolsForDisplay(tools, searchTerm) {
+            if (!searchTerm) return tools;
+            
+            const searchLower = searchTerm.toLowerCase();
+            
+            return tools.filter(tool => {
+                return tool.name.toLowerCase().includes(searchLower) || 
+                       tool.description.toLowerCase().includes(searchLower) ||
+                       tool.category.toLowerCase().includes(searchLower);
+            }).sort((a, b) => {
+                // Prioritize name matches over description matches
+                const aNameMatch = a.name.toLowerCase().includes(searchLower);
+                const bNameMatch = b.name.toLowerCase().includes(searchLower);
+                const aDescMatch = a.description.toLowerCase().includes(searchLower);
+                const bDescMatch = b.description.toLowerCase().includes(searchLower);
+                
+                if (aNameMatch && !bNameMatch) return -1;
+                if (!aNameMatch && bNameMatch) return 1;
+                if (aDescMatch && !bDescMatch) return -1;
+                if (!aDescMatch && bDescMatch) return 1;
+                
+                // Then sort by category
+                const categoryOrder = [
+                    "Essential PDF",
+                    "Convert FROM PDF", 
+                    "Convert TO PDF",
+                    "Advanced Edit",
+                    "Specialized Utilities"
+                ];
+                
+                return categoryOrder.indexOf(a.category) - categoryOrder.indexOf(b.category);
+            });
+        }
+
+        // Create tool card
+        function createToolCard(tool) {
+            const card = document.createElement('div');
+            card.className = 'card-hover bg-white rounded-2xl p-5';
+            
+            // Highlight search terms
+            let highlightedName = tool.name;
+            let highlightedDesc = tool.description;
+            
+            if (currentSearchTerm) {
+                const regex = new RegExp(`(${currentSearchTerm})`, 'gi');
+                highlightedName = tool.name.replace(regex, '<span class="search-highlight">$1</span>');
+                highlightedDesc = tool.description.replace(regex, '<span class="search-highlight">$1</span>');
+            }
+            
+            card.innerHTML = `
+                <div class="flex items-start mb-4">
+                    <div class="${tool.color} w-12 h-12 rounded-xl flex items-center justify-center mr-4">
+                        <i class="fas ${tool.icon} text-white text-lg"></i>
+                    </div>
+                    <div class="flex-grow">
+                        <h3 class="font-bold text-gray-900 text-lg mb-1">${highlightedName}</h3>
+                        <p class="text-gray-600 text-sm">${highlightedDesc}</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-xs px-3 py-1 rounded-full bg-gray-100 text-gray-600">
+                        ${tool.category}
+                    </span>
+                    <a href="${tool.link}" class="px-4 py-2 bg-blue-50 text-blue-600 font-medium rounded-lg hover:bg-blue-100 transition text-sm">
+                        Use Tool
+                    </a>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Create ad break
+        function createAdBreak(count) {
+            const adBreak = document.createElement('div');
+            adBreak.className = 'col-span-full';
+            adBreak.innerHTML = `
+                <div class="ad-placeholder w-full h-64 my-8">
+                    <div class="text-center p-6">
+                        <i class="fas fa-ad text-3xl mb-3"></i>
+                        <p class="text-sm font-medium mb-1">Ad Break #${count}</p>
+                        <p class="text-xs opacity-75">300x250 or responsive ad unit</p>
+                        <p class="text-xs mt-3">Advertisement</p>
+                    </div>
+                </div>
+            `;
+            return adBreak;
+        }
+
+        // Render menu with categories
+        function renderMenu() {
             // Group tools by category
             const categories = {};
-            toolsData.forEach(tool => {
+            allTools.forEach(tool => {
                 if (!categories[tool.category]) {
                     categories[tool.category] = [];
                 }
@@ -512,175 +692,30 @@
             
             // Get category order
             const categoryOrder = [
-                "PDF Basic Tools",
+                "Essential PDF",
                 "Convert FROM PDF", 
                 "Convert TO PDF",
-                "Advanced Tools",
-                "Image & Optimization",
-                "Utilities"
+                "Advanced Edit",
+                "Specialized Utilities"
             ];
-            
-            let visibleToolsCount = 0;
-            let categoryIndex = 0;
-            
-            // Render each category
-            categoryOrder.forEach((categoryName, index) => {
-                if (!categories[categoryName]) return;
-                
-                // Filter tools within this category
-                let categoryTools = categories[categoryName];
-                if (filter) {
-                    categoryTools = categoryTools.filter(tool => 
-                        tool.name.toLowerCase().includes(filter.toLowerCase()) || 
-                        tool.description.toLowerCase().includes(filter.toLowerCase()) ||
-                        tool.category.toLowerCase().includes(filter.toLowerCase())
-                    );
-                }
-                
-                if (categoryTools.length === 0 && filter) return;
-                
-                visibleToolsCount += categoryTools.length;
-                
-                // Create category section
-                const categorySection = document.createElement('div');
-                categorySection.className = 'mb-12';
-                categorySection.id = `category-${categoryName.replace(/\s+/g, '-').toLowerCase()}`;
-                
-                // Category header
-                categorySection.innerHTML = `
-                    <div class="flex items-center mb-6">
-                        <div class="w-3 h-8 bg-blue-600 rounded-r"></div>
-                        <h2 class="text-2xl font-bold text-gray-900 ml-3">${categoryName}</h2>
-                        <span class="ml-3 text-sm text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-                            ${categoryTools.length} tools
-                        </span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        ${categoryTools.map(tool => createToolCardHTML(tool, filter)).join('')}
-                    </div>
-                `;
-                
-                toolsContainer.appendChild(categorySection);
-                
-                // Add horizontal ad after every 2 categories
-                categoryIndex++;
-                if (categoryIndex % 2 === 0 && categoryIndex < categoryOrder.length) {
-                    const adSection = document.createElement('div');
-                    adSection.className = 'mb-12 mt-4';
-                    adSection.innerHTML = `
-                        <div class="ad-placeholder w-full h-32 rounded-lg">
-                            <div class="text-center p-6">
-                                <i class="fas fa-ad text-2xl mb-2 text-gray-400"></i>
-                                <p class="text-sm">Horizontal Ad</p>
-                                <p class="text-xs mt-1">Advertisement</p>
-                            </div>
-                        </div>
-                    `;
-                    toolsContainer.appendChild(adSection);
-                }
-            });
-            
-            // Update search info
-            if (filter) {
-                searchInfo.classList.remove('hidden');
-                matchCount.textContent = visibleToolsCount;
-                searchQuery.textContent = filter;
-            } else {
-                searchInfo.classList.add('hidden');
-            }
-            
-            // Show/hide no results message
-            if (visibleToolsCount === 0 && filter) {
-                noResults.classList.remove('hidden');
-            } else {
-                noResults.classList.add('hidden');
-            }
-            
-            // Apply fade effect to non-matching cards
-            if (filter) {
-                const allCards = toolsContainer.querySelectorAll('.tool-card');
-                allCards.forEach(card => {
-                    const toolName = card.querySelector('h3').textContent.toLowerCase();
-                    const toolDesc = card.querySelector('p.text-gray-600').textContent.toLowerCase();
-                    
-                    if (!toolName.includes(filter.toLowerCase()) && 
-                        !toolDesc.includes(filter.toLowerCase())) {
-                        card.classList.add('fade-out');
-                    } else {
-                        card.classList.remove('fade-out');
-                    }
-                });
-            } else {
-                const allCards = toolsContainer.querySelectorAll('.tool-card');
-                allCards.forEach(card => card.classList.remove('fade-out'));
-            }
-            
-            // Add click event listeners to tool cards
-            toolsContainer.querySelectorAll('.tool-card-link').forEach(link => {
-                link.addEventListener('click', (e) => {
-                    // In a real implementation, you might want to track tool usage here
-                    console.log('Tool clicked:', link.href);
-                });
-            });
-        }
-
-        // Create tool card HTML
-        function createToolCardHTML(tool, filter = '') {
-            // Highlight search terms
-            let highlightedName = tool.name;
-            let highlightedDesc = tool.description;
-            
-            if (filter) {
-                const regex = new RegExp(`(${filter})`, 'gi');
-                highlightedName = tool.name.replace(regex, '<span class="search-highlight">$1</span>');
-                highlightedDesc = tool.description.replace(regex, '<span class="search-highlight">$1</span>');
-            }
-            
-            return `
-                <div class="tool-card bg-white rounded-2xl p-5 shadow-md border border-gray-200 card-hover">
-                    <div class="flex items-start mb-4">
-                        <div class="${tool.color} w-12 h-12 rounded-xl flex items-center justify-center mr-4">
-                            <i class="fas ${tool.icon} text-white text-lg"></i>
-                        </div>
-                        <div class="flex-grow">
-                            <h3 class="font-bold text-gray-900 text-lg mb-1">${highlightedName}</h3>
-                            <p class="text-gray-600 text-sm mb-4">${highlightedDesc}</p>
-                        </div>
-                    </div>
-                    <a href="${tool.link}" class="tool-card-link block w-full py-2.5 bg-blue-50 text-blue-600 font-semibold rounded-lg hover:bg-blue-100 transition text-center">
-                        <i class="fas fa-play-circle mr-2"></i>
-                        Use Tool
-                    </a>
-                </div>
-            `;
-        }
-
-        // Render menu with categories
-        function renderMenu() {
-            // Group tools by category
-            const categories = {};
-            toolsData.forEach(tool => {
-                if (!categories[tool.category]) {
-                    categories[tool.category] = [];
-                }
-                categories[tool.category].push(tool);
-            });
             
             // Create menu content
             menuContent.innerHTML = '';
             
-            Object.keys(categories).forEach(categoryName => {
+            categoryOrder.forEach(categoryName => {
+                if (!categories[categoryName]) return;
+                
                 const categoryDiv = document.createElement('div');
                 categoryDiv.className = 'space-y-3';
                 categoryDiv.innerHTML = `
-                    <h3 class="font-bold text-gray-900 text-lg flex items-center">
-                        <span class="w-2 h-2 rounded-full ${getCategoryColor(categoryName)} mr-2"></span>
+                    <h3 class="font-bold text-gray-900 text-lg pb-2 border-b border-gray-100">
                         ${categoryName}
+                        <span class="text-gray-500 text-sm font-normal">(${categories[categoryName].length})</span>
                     </h3>
                     <div class="grid grid-cols-2 gap-2">
                         ${categories[categoryName].map(tool => `
                             <a href="${tool.link}" 
-                               class="group flex items-center p-3 rounded-lg hover:bg-gray-100 transition-all duration-200">
+                               class="group flex items-center p-3 rounded-lg hover:bg-gray-50 transition-all duration-200">
                                 <div class="${tool.color} w-8 h-8 rounded-lg flex items-center justify-center mr-3">
                                     <i class="fas ${tool.icon} text-white text-sm"></i>
                                 </div>
@@ -698,23 +733,40 @@
 
         // Handle search
         function handleSearch(e) {
-            const searchTerm = e.target.value;
+            currentSearchTerm = e.target.value.trim();
             
-            // Update both search inputs
-            if (e.target === searchInput) {
-                mobileSearchInput.value = searchTerm;
-            } else {
-                searchInput.value = searchTerm;
-            }
+            // Update all search inputs
+            searchInput.value = currentSearchTerm;
+            mobileSearchInput.value = currentSearchTerm;
+            menuSearchInput.value = currentSearchTerm;
             
-            // Show/hide clear button
-            if (searchTerm.length > 0) {
-                searchClear.classList.remove('hidden');
-            } else {
-                searchClear.classList.add('hidden');
-            }
+            renderTools();
+        }
+
+        // Handle menu search
+        function handleMenuSearch(e) {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const menuItems = menuContent.querySelectorAll('a');
             
-            renderTools(searchTerm);
+            menuItems.forEach(item => {
+                const toolName = item.textContent.toLowerCase();
+                if (toolName.includes(searchTerm) || searchTerm === '') {
+                    item.parentElement.style.display = 'flex';
+                    item.closest('.grid').parentElement.style.display = 'block';
+                } else {
+                    item.parentElement.style.display = 'none';
+                    
+                    // Hide entire category if no visible items
+                    const grid = item.closest('.grid');
+                    const visibleItems = Array.from(grid.querySelectorAll('a')).filter(a => 
+                        a.style.display !== 'none'
+                    );
+                    
+                    if (visibleItems.length === 0) {
+                        grid.parentElement.style.display = 'none';
+                    }
+                }
+            });
         }
 
         // Open menu
@@ -724,6 +776,10 @@
                 menuOverlay.classList.add('opacity-100');
                 menuSlide.classList.add('open');
             }, 10);
+            
+            // Reset menu search
+            menuSearchInput.value = '';
+            handleMenuSearch({ target: menuSearchInput });
             
             // Prevent body scroll
             document.body.style.overflow = 'hidden';
@@ -738,20 +794,6 @@
                 menuOverlay.classList.add('hidden');
                 document.body.style.overflow = '';
             }, 300);
-        }
-
-        // Helper: Get category color
-        function getCategoryColor(category) {
-            const colors = {
-                'PDF Basic Tools': 'bg-red-500',
-                'Convert FROM PDF': 'bg-blue-500',
-                'Convert TO PDF': 'bg-green-500',
-                'Advanced Tools': 'bg-purple-500',
-                'Image & Optimization': 'bg-yellow-500',
-                'Utilities': 'bg-indigo-500'
-            };
-            
-            return colors[category] || 'bg-gray-500';
         }
 
         // Initialize when DOM is loaded
